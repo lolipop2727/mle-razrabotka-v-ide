@@ -5,24 +5,33 @@ class DataFrameReporter:
         self.float_format = float_format
         self.percent_format = percent_format
         self.include_all = include_all
-
-    # добавьте в класс метод show_report
+                
     def show_report(self, df, title=None):
-        self.title=title
-        info = f"""Количество столбцов: {df.shape[1]}
-Количество строк: {df.shape[0]}
-Количество дубликатов: {df.duplicated().sum()}
-Доля дубликатов: {format(df.duplicated().sum() / df.shape[0], self.percent_format)}"""
-        if self.title is None:
-            print(info)
-        else:
-            print(self.title + '\n' + info)
- 
-reporter = DataFrameReporter()
+        if title:
+            print(title)
+    
+        print('Количество столбцов:', df.shape[1])
+        print('Количество строк:', df.shape[0])
 
-import pandas as pd
+        duplicates = df.duplicated().sum()
+        print('Количество дубликатов:', duplicates)
+
+        print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
+
+        # выведите результат describe с параметром include='all', если include_all класса равен True
+        # если include_all класса равен False, то используйте значение include по умолчанию
+        if self.include_all:
+            print(df.describe(include='all'))
+        else:
+            print(df.describe())
 
 data = pd.read_csv('data\\payments.csv')
 
-# вызовите метод show_report для reporter, передав в него датафрейм
-reporter.show_report(data)
+# не нужно менять код ниже - он для проверки правильности работы show_report с разными настройками
+reporter_1 = DataFrameReporter(float_format='0.02f', percent_format='0.03%')
+reporter_2 = DataFrameReporter(float_format='0.03f', percent_format='0.01%', include_all=True)
+
+reporter_1.show_report(data, 'Отчёт в формате 1:')
+print()
+reporter_2.show_report(data, 'Отчёт в формате 2:')
+
