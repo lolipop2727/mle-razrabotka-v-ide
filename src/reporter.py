@@ -1,5 +1,4 @@
 import pandas as pd
-
 class DataFrameReporter:
     def __init__(self, float_format='0.05f', percent_format='0.02%', include_all=False):
         self.float_format = float_format
@@ -28,6 +27,7 @@ reporter_1 = DataFrameReporter(float_format='0.02f', percent_format='0.03%')
 reporter_2 = DataFrameReporter(float_format='0.03f', percent_format='0.01%', include_all=True)
 
 reporter_1.show_report(data, 'Отчёт в формате 1:')
+print()
 print()
 reporter_2.show_report(data, 'Отчёт в формате 2:')
 
